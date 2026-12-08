@@ -1,0 +1,34 @@
+
+
+<div class="page-bg">
+<div class="container">
+  <h1>🎙️ Voice to Translation</h1>
+  <p>Speak, Write, Translate</p>
+
+  <div *ngIf="isListening" class="timer">⏱️ 00:{{ timer < 10 ? '0' + timer : timer }}</div>
+
+  <div *ngIf="isListening" class="wave">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <p *ngIf="isListening" class="listening-text">Listening... Please Speak</p>
+
+  <label>Write or Speak in Urdu</label>
+  <textarea [(ngModel)]="urduText" placeholder="Write Urdu"></textarea>
+
+  <div class="buttons">
+    <button (click)="startListening()" [class.listening]="isListening">{{ isListening ? '⏹️ Stop' : '🎤 Speak' }}</button>
+    
+    <button (click)="speak()">🔊 Listen</button>
+  </div>
+
+  <label>English Translator</label>
+  <textarea [(ngModel)]="englishText" placeholder="English translation here"></textarea>
+
+  <div class="buttons">
+    <button (click)="speakEnglish()">🔊 Speak English</button>
+    <button (click)="clear()">🗑️ Clean</button>
+  </div>
+</div>
+</div>
